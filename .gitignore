@@ -1,0 +1,19 @@
+# Maven 构建产物
+target/
+
+# IntelliJ IDEA 本地工作区与缓存（团队共享的 .idea 配置除外）
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/.name
+*.iml
+
+# 操作系统与日志
+.DS_Store
+Thumbs.db
+*.log
+
+# 本地环境文件
+.env
+*.local
