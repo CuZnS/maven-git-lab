@@ -3,6 +3,7 @@ package com.cuzns.gradelab;
 import com.cuzns.gradelab.model.GradeReport;
 import com.cuzns.gradelab.model.Student;
 import com.cuzns.gradelab.service.GradeService;
+import com.cuzns.gradelab.service.HonorRollService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -40,6 +41,9 @@ public final class App {
             out.println("                学生成绩汇总表");
             out.println("课程：Java 程序设计    总评 = 平时×20% + 期中×30% + 期末×50%");
             out.print(service.formatReport(reports));
+            // 3. 在成绩汇总表之后追加优秀学生荣誉榜，展示协作新增功能。
+            out.println();
+            out.print(new HonorRollService().formatHonorRoll(reports));
             out.flush();
             LOGGER.info("成绩报表输出完成，共 {} 条记录", reports.size());
         } catch (IOException exception) {

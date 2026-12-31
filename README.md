@@ -9,6 +9,7 @@
 - 使用 Apache Commons CSV 读取 UTF-8 编码的成绩数据；
 - 按“平时 20% + 期中 30% + 期末 50%”计算总评，结果保留一位小数；
 - 按 90/80/70/60 分界线评定优秀、良好、中等、及格、不及格；
+- 自动筛选总评不低于 90 分的优秀学生，并按成绩生成荣誉榜；
 - 使用 Apache Commons Lang 校验输入，使用 Log4j 2 记录运行日志；
 - 使用 JUnit 5 对核心计算与 CSV 读取进行自动化测试；
 - 使用 Maven 统一管理依赖、编译、测试、打包与运行。
@@ -29,7 +30,8 @@ maven-git-lab/
 │   │   │   │   ├── Student.java             学生成绩实体
 │   │   │   │   └── GradeReport.java         总评与等级汇总结果
 │   │   │   └── service/
-│   │   │       └── GradeService.java        读取、计算、评级与统计
+│   │   │       ├── GradeService.java        读取、计算、评级与统计
+│   │   │       └── HonorRollService.java    优秀学生筛选与荣誉榜
 │   │   └── resources/
 │   │       ├── scores.csv                   主程序使用的成绩数据
 │   │       └── log4j2.xml                   Log4j 2 日志配置
@@ -42,7 +44,7 @@ maven-git-lab/
 ## 环境
 
 - JDK 17 及以上（本机使用 JDK 27，编译目标为 Java 17）；
-- Apache Maven 3.9.x；
+- Apache Maven 3.10.3（由 Apache 官网下载的二进制发行包）；
 - Git 2.40 及以上。
 
 ## 构建与运行
