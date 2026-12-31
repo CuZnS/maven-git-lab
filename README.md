@@ -65,6 +65,15 @@ mvn dependency:tree
 mvn dependency:build-classpath -Dmdep.outputFile=target/classpath.txt
 ```
 
+## 团队协作约定
+
+1. 开始修改前先执行 `git pull`，确保本地分支包含远端最新提交；
+2. 每次提交只完成一个明确目标，提交说明统一使用 `feat`、`fix`、`test`、`docs`、`chore` 等前缀；
+3. 提交前执行 `mvn clean test`，确认全部自动化测试通过，且不提交 `target/`、密码或账号令牌；
+4. 推送前再次拉取远端变更，出现冲突时由相关人员协商解决后再提交；
+5. 使用 `git log --oneline --graph --decorate` 查看版本历史，使用 `git show <提交号>` 查看某次变更；
+6. 需要撤销已经进入历史的提交时优先使用 `git revert`，它会生成新的反向提交，不破坏团队共享的历史。
+
 ## 成绩规则
 
 总评成绩 = 平时成绩 × 20% + 期中成绩 × 30% + 期末成绩 × 50%。
